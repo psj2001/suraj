@@ -206,7 +206,7 @@ export default function App() {
             <div className="lg:col-span-6 flex justify-center items-end animate-rise [animation-delay:180ms]">
               <div className="relative w-full max-w-xl">
                 <img
-                  src="/portrait.png"
+                  src={`${import.meta.env.BASE_URL}portrait.png`}
                   alt="High-contrast monochrome studio portrait of Suraj R Sreedharan"
                   className="w-full h-auto max-h-[760px] object-cover object-top block mx-auto"
                 />
