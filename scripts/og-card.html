@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+        font-family: Poppins, sans-serif;
+      }
+      .card {
+        width: 1200px;
+        height: 630px;
+        background: linear-gradient(180deg, #000 0%, #09090b 70%, #111114 100%);
+        display: grid;
+        grid-template-rows: auto 1fr;
+        padding: 36px 48px 28px;
+      }
+      .top {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .eyebrow {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #a1a1aa;
+      }
+      h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 52px;
+        font-weight: 600;
+        letter-spacing: -1px;
+        line-height: 1.05;
+      }
+      .affiliations {
+        font-size: 15px;
+        color: #d4d4d8;
+      }
+      .body {
+        display: grid;
+        grid-template-columns: 1.05fr 1.35fr 1.05fr;
+        gap: 28px;
+        align-items: end;
+        min-height: 0;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding-bottom: 18px;
+      }
+      .col.left {
+        text-align: left;
+        align-items: flex-start;
+      }
+      .col.right {
+        text-align: right;
+        align-items: flex-end;
+      }
+      .role {
+        font-size: 22px;
+        font-weight: 500;
+      }
+      .stat-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .col.right .stat-row {
+        justify-content: flex-end;
+      }
+      .stat {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 42px;
+        font-weight: 600;
+        line-height: 1;
+      }
+      .stat-label {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #a1a1aa;
+      }
+      .copy {
+        font-size: 14px;
+        line-height: 1.45;
+        color: #d4d4d8;
+        max-width: 260px;
+      }
+      .divider {
+        width: 100%;
+        border-top: 1px solid #27272a;
+        padding-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .meta-label {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #a1a1aa;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .meta-value {
+        font-size: 14px;
+        color: #fff;
+      }
+      .portrait-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        height: 100%;
+        min-height: 0;
+      }
+      .portrait-wrap img {
+        height: 460px;
+        width: auto;
+        max-width: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+      .fade {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 90px;
+        background: linear-gradient(to top, #111114, transparent);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="top">
+        <div class="eyebrow">Civil Infrastructure · Commercial Leadership · MENA</div>
+        <h1>Suraj R Sreedharan</h1>
+        <div class="affiliations">
+          Parsons Corporation · Ex-Alghanim International · Ex-Sobha
+        </div>
+      </div>
+      <div class="body">
+        <div class="col left">
+          <div>
+            <div class="role">Senior Estimate Eng</div>
+            <div class="stat-row" style="margin-top: 6px">
+              <span class="stat">14</span>
+              <span class="stat-label">Years · MENA</span>
+            </div>
+            <p class="copy" style="margin-top: 8px">
+              CAPEX planning, CESMM4 quantification &amp; pre-tender commercial
+              governance.
+            </p>
+          </div>
+          <div class="divider">
+            <div>
+              <span class="meta-label">Core Sectors</span>
+              <span class="meta-value">High-Rise · Highways · Bridges · Marine</span>
+            </div>
+            <div>
+              <span class="meta-label">Authorities</span>
+              <span class="meta-value">DM · RTA · EMAAR · Ashghal · ADIO</span>
+            </div>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <img src="../public/portrait.png" alt="" />
+          <div class="fade"></div>
+        </div>
+        <div class="col right">
+          <div>
+            <span class="meta-label">Project Exposure</span>
+            <div class="stat" style="margin-top: 4px">AED 10B+</div>
+            <p class="copy" style="margin-top: 8px">
+              EPC, PPP &amp; Design-Build delivery across UAE, Qatar, KSA, Oman
+              &amp; Bahrain.
+            </p>
+          </div>
+          <div class="divider" style="align-items: flex-end">
+            <div style="text-align: right">
+              <span class="meta-label">Dubai, UAE</span>
+              <span class="meta-value">B.Tech · M.Tech (CEM) · PMP®</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

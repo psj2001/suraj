@@ -144,6 +144,7 @@
   --animate-fade-up: fade-up 700ms var(--ease-surface-enter) both;
   --animate-fade-in: fade-in 600ms var(--ease-surface-enter) both;
   --animate-rise: rise 900ms var(--ease-surface-enter) both;
+  --animate-blink: blink 1s step-end infinite;
 
   @keyframes fade-up {
     from {
@@ -173,6 +174,101 @@
     to {
       opacity: 1;
       transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 700ms var(--ease-surface-enter),
+      transform 700ms var(--ease-surface-enter);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 {
+    transition-delay: 80ms;
+  }
+
+  .reveal-delay-2 {
+    transition-delay: 160ms;
+  }
+
+  .reveal-delay-3 {
+    transition-delay: 240ms;
+  }
+
+  .typewriter-cursor {
+    display: inline-block;
+    width: 0.06em;
+    height: 0.85em;
+    margin-left: 0.08em;
+    vertical-align: -0.05em;
+    background: currentColor;
+    animation: var(--animate-blink);
+  }
+
+  .typewriter-cursor.is-done {
+    animation: none;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-surface-exit) 600ms;
+  }
+
+  .hero-pop {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    transition:
+      opacity 650ms var(--ease-surface-enter),
+      transform 650ms var(--ease-surface-enter);
+    will-change: opacity, transform;
+    pointer-events: none;
+  }
+
+  .hero-pop.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .hero-image-pop {
+    opacity: 0;
+    transform: translateY(48px) scale(0.92);
+    transition:
+      opacity 900ms var(--ease-surface-enter),
+      transform 900ms var(--ease-surface-enter);
+    will-change: opacity, transform;
+  }
+
+  .hero-image-pop.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .hero-pop,
+    .hero-image-pop {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      pointer-events: auto;
+    }
+
+    .typewriter-cursor {
+      display: none;
     }
   }
 }

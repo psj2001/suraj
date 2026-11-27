@@ -1,5 +1,37 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useInView, useTypewriter } from './hooks'
+
+function Reveal({
+  children,
+  className = '',
+  delay = 0,
+  id,
+}: {
+  children: ReactNode
+  className?: string
+  delay?: 0 | 1 | 2 | 3
+  id?: string
+}) {
+  const { ref, visible } = useInView<HTMLDivElement>()
+  const delayClass =
+    delay === 1
+      ? 'reveal-delay-1'
+      : delay === 2
+        ? 'reveal-delay-2'
+        : delay === 3
+          ? 'reveal-delay-3'
+          : ''
+
+  return (
+    <div
+      id={id}
+      ref={ref}
+      className={`reveal ${delayClass} ${visible ? 'is-visible' : ''} ${className}`.trim()}
+    >
+      {children}
+    </div>
+  )
+}
 
 const NAV = [
   { href: '#about', label: 'About' },
@@ -105,9 +137,54 @@ function tabClass(active: boolean) {
     : 'px-gutter-md py-gutter-xs rounded border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary font-label text-label-sm uppercase transition-colors duration-150 ease-out'
 }
 
+const NAME = 'Suraj R Sreedharan'
+
 export default function App() {
   const [filter, setFilter] = useState<FilterId>('all')
   const [sent, setSent] = useState(false)
+  const [heroStarted, setHeroStarted] = useState(false)
+  const [showLeft, setShowLeft] = useState(false)
+  const [showRight, setShowRight] = useState(false)
+  const { displayed: typedName, done: typingDone } = useTypewriter(NAME, 65, 80)
+
+  useEffect(() => {
+    const reduce =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reduce) {
+      setHeroStarted(true)
+      return
+    }
+
+    const id = window.requestAnimationFrame(() => setHeroStarted(true))
+    return () => window.cancelAnimationFrame(id)
+  }, [])
+
+  useEffect(() => {
+    if (!typingDone) {
+      setShowLeft(false)
+      setShowRight(false)
+      return
+    }
+
+    const reduce =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reduce) {
+      setShowLeft(true)
+      setShowRight(true)
+      return
+    }
+
+    const leftId = window.setTimeout(() => setShowLeft(true), 120)
+    const rightId = window.setTimeout(() => setShowRight(true), 420)
+    return () => {
+      window.clearTimeout(leftId)
+      window.clearTimeout(rightId)
+    }
+  }, [typingDone])
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -155,8 +232,16 @@ export default function App() {
             <span className="font-label text-label-sm uppercase tracking-widest text-dark-outline text-center">
               Civil Infrastructure · Commercial Leadership · MENA
             </span>
-            <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-center tracking-tight text-balance">
-              Suraj R Sreedharan
+            <h1
+              className="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-center tracking-tight text-balance min-h-[1.1em]"
+              aria-label={NAME}
+            >
+              <span aria-hidden="true">
+                {typedName}
+                <span
+                  className={`typewriter-cursor ${typingDone ? 'is-done' : ''}`}
+                />
+              </span>
             </h1>
             <p className="font-body text-body-md text-dark-on-surface-variant text-center">
               Parsons Corporation · Ex-Alghanim International · Ex-Sobha
@@ -164,7 +249,9 @@ export default function App() {
           </div>
 
           <div className="flex-1 w-full max-w-7xl mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 items-end gap-gutter-lg">
-            <div className="lg:col-span-3 self-center flex flex-col items-center lg:items-start text-center lg:text-left gap-gutter-lg py-gutter-lg animate-fade-up [animation-delay:120ms]">
+            <div
+              className={`lg:col-span-3 self-center flex flex-col items-center lg:items-start text-center lg:text-left gap-gutter-lg py-gutter-lg hero-pop ${showLeft ? 'is-visible' : ''}`}
+            >
               <div className="flex flex-col items-center lg:items-start gap-gutter-xs">
                 <p className="font-title text-headline-md text-dark-on-surface">
                   Senior Estimate Eng
@@ -203,7 +290,9 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 flex justify-center items-end animate-rise [animation-delay:180ms]">
+            <div
+              className={`lg:col-span-6 flex justify-center items-end hero-image-pop ${heroStarted ? 'is-visible' : ''}`}
+            >
               <div className="relative w-full max-w-xl">
                 <img
                   src={`${import.meta.env.BASE_URL}portrait.png`}
@@ -214,7 +303,9 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-3 self-center flex flex-col items-center lg:items-end text-center lg:text-right gap-gutter-lg py-gutter-lg animate-fade-up [animation-delay:240ms]">
+            <div
+              className={`lg:col-span-3 self-center flex flex-col items-center lg:items-end text-center lg:text-right gap-gutter-lg py-gutter-lg hero-pop ${showRight ? 'is-visible' : ''}`}
+            >
               <div className="flex flex-col items-center lg:items-end gap-gutter-xs">
                 <span className="font-label text-label-sm uppercase tracking-widest text-dark-outline">
                   Project Exposure
@@ -267,15 +358,17 @@ export default function App() {
               ['13+ Years', 'Civil & QS Leadership'],
               ['5 GCC', 'UAE · QA · KSA · OM · BH'],
               ['CESMM4', 'FIDIC · EPC · PPP'],
-            ].map(([value, label]) => (
-              <div key={label} className="flex flex-col gap-gutter-xs">
-                <span className="font-display text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface tabular-nums">
-                  {value}
-                </span>
-                <span className="font-label text-label-sm uppercase text-dark-outline">
-                  {label}
-                </span>
-              </div>
+            ].map(([value, label], i) => (
+              <Reveal key={label} delay={(i % 4) as 0 | 1 | 2 | 3}>
+                <div className="flex flex-col gap-gutter-xs">
+                  <span className="font-display text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface tabular-nums">
+                    {value}
+                  </span>
+                  <span className="font-label text-label-sm uppercase text-dark-outline">
+                    {label}
+                  </span>
+                </div>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -283,7 +376,7 @@ export default function App() {
         {/* About */}
         <section id="about" className="border-b border-dark-outline-variant">
           <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            <div className="lg:col-span-5 flex flex-col gap-gutter-md">
+            <Reveal className="lg:col-span-5 flex flex-col gap-gutter-md">
               <span className="font-label text-label-sm uppercase tracking-widest text-dark-outline">
                 About
               </span>
@@ -295,8 +388,8 @@ export default function App() {
                 Corporation · Certified PMP® & M.Tech in Construction
                 Management.
               </p>
-            </div>
-            <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
+            </Reveal>
+            <Reveal delay={2} className="lg:col-span-7 flex flex-col gap-gutter-lg">
               <div className="flex flex-col gap-gutter-md">
                 <p className="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">
                   With over 13 years in civil engineering and quantity surveying
@@ -331,14 +424,14 @@ export default function App() {
                   </span>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* Practice */}
         <section id="practice" className="border-b border-dark-outline-variant">
           <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
+            <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
               <div className="lg:col-span-5">
                 <span className="font-label text-label-sm uppercase tracking-widest text-dark-outline block mb-gutter-sm">
                   Practice & Advisory
@@ -355,7 +448,7 @@ export default function App() {
                   budgets and competitive bid strategies.
                 </p>
               </div>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
               {[
@@ -374,23 +467,22 @@ export default function App() {
                   title: 'Risk & Value Engineering',
                   body: 'Commercial bid evaluation, Expected Monetary Value (EMV) contingency modeling, and multidisciplinary value engineering.',
                 },
-              ].map((card) => (
-                <article
-                  key={card.title}
-                  className="h-full p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-md"
-                >
-                  <header className="flex flex-col gap-gutter-xs">
-                    <span className="font-label text-label-sm uppercase text-dark-outline">
-                      {card.label}
-                    </span>
-                    <h3 className="font-title text-title-lg text-dark-on-surface">
-                      {card.title}
-                    </h3>
-                  </header>
-                  <p className="font-body text-body-md text-dark-on-surface-variant">
-                    {card.body}
-                  </p>
-                </article>
+              ].map((card, i) => (
+                <Reveal key={card.title} delay={(i + 1) as 1 | 2 | 3} className="h-full">
+                  <article className="h-full p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+                    <header className="flex flex-col gap-gutter-xs">
+                      <span className="font-label text-label-sm uppercase text-dark-outline">
+                        {card.label}
+                      </span>
+                      <h3 className="font-title text-title-lg text-dark-on-surface">
+                        {card.title}
+                      </h3>
+                    </header>
+                    <p className="font-body text-body-md text-dark-on-surface-variant">
+                      {card.body}
+                    </p>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -402,7 +494,7 @@ export default function App() {
           className="border-b border-dark-outline-variant bg-dark-surface-container-low"
         >
           <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl">
               <div>
                 <span className="font-label text-label-sm uppercase tracking-widest text-dark-outline block mb-gutter-sm">
                   Selected Work
@@ -429,28 +521,31 @@ export default function App() {
                   </button>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
               {PROJECTS.filter(
                 (p) => filter === 'all' || p.market === filter,
-              ).map((project) => (
-                <article
+              ).map((project, i) => (
+                <Reveal
                   key={project.title}
-                  className="h-full p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-md"
+                  delay={(i % 3) as 0 | 1 | 2}
+                  className="h-full"
                 >
-                  <header className="flex flex-col gap-gutter-xs">
-                    <span className="font-label text-label-sm uppercase text-dark-outline">
-                      {project.meta}
-                    </span>
-                    <h3 className="font-title text-title-md text-dark-on-surface">
-                      {project.title}
-                    </h3>
-                  </header>
-                  <p className="font-body text-body-md text-dark-on-surface-variant">
-                    {project.body}
-                  </p>
-                </article>
+                  <article className="h-full p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+                    <header className="flex flex-col gap-gutter-xs">
+                      <span className="font-label text-label-sm uppercase text-dark-outline">
+                        {project.meta}
+                      </span>
+                      <h3 className="font-title text-title-md text-dark-on-surface">
+                        {project.title}
+                      </h3>
+                    </header>
+                    <p className="font-body text-body-md text-dark-on-surface-variant">
+                      {project.body}
+                    </p>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -459,7 +554,7 @@ export default function App() {
         {/* Experience & Credentials */}
         <section id="experience" className="border-b border-dark-outline-variant">
           <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-            <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <Reveal className="lg:col-span-7 flex flex-col gap-gutter-lg">
               <div>
                 <span className="font-label text-label-sm uppercase tracking-widest text-dark-outline block mb-gutter-sm">
                   Career Progression
@@ -488,9 +583,9 @@ export default function App() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
-            <div id="credentials" className="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <Reveal delay={2} id="credentials" className="lg:col-span-5 flex flex-col gap-gutter-lg">
               <div>
                 <span className="font-label text-label-sm uppercase tracking-widest text-dark-outline block mb-gutter-sm">
                   Qualifications
@@ -517,14 +612,14 @@ export default function App() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* Contact */}
         <section id="contact" className="bg-dark-surface-container-low">
           <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <Reveal className="lg:col-span-5 flex flex-col gap-gutter-lg">
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-label text-label-sm uppercase tracking-widest text-dark-outline">
                   Contact
@@ -563,9 +658,9 @@ export default function App() {
                   </span>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-7 p-gutter-xl rounded bg-dark-surface-container border border-dark-outline-variant">
+            <Reveal delay={2} className="lg:col-span-7 p-gutter-xl rounded bg-dark-surface-container border border-dark-outline-variant">
               <form className="flex flex-col gap-gutter-lg" onSubmit={onSubmit}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                   <label className="flex flex-col gap-gutter-xs">
@@ -657,7 +752,7 @@ export default function App() {
                   )}
                 </div>
               </form>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>
