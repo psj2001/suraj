@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-light-primary: #18181b;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #3f3f46;
+  --color-light-on-primary-container: #ffffff;
+  --color-light-secondary: #52525b;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #e4e4e7;
+  --color-light-on-secondary-container: #18181b;
+  --color-light-background: #fafafa;
+  --color-light-on-background: #09090b;
+  --color-light-surface: #fafafa;
+  --color-light-surface-dim: #e4e4e7;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f4f4f5;
+  --color-light-surface-container: #e4e4e7;
+  --color-light-surface-container-high: #d4d4d8;
+  --color-light-surface-container-highest: #c4c4cc;
+  --color-light-on-surface: #09090b;
+  --color-light-surface-variant: #e4e4e7;
+  --color-light-on-surface-variant: #52525b;
+  --color-light-outline: #71717a;
+  --color-light-outline-variant: #d4d4d8;
+
+  --color-dark-primary: #ffffff;
+  --color-dark-on-primary: #000000;
+  --color-dark-primary-container: #d4d4d8;
+  --color-dark-on-primary-container: #09090b;
+  --color-dark-secondary: #ffffff;
+  --color-dark-on-secondary: #09090b;
+  --color-dark-secondary-container: #27272a;
+  --color-dark-on-secondary-container: #ffffff;
+  --color-dark-background: #000000;
+  --color-dark-on-background: #ffffff;
+  --color-dark-surface: #000000;
+  --color-dark-surface-dim: #000000;
+  --color-dark-surface-bright: #27272a;
+  --color-dark-surface-container-lowest: #000000;
+  --color-dark-surface-container-low: #09090b;
+  --color-dark-surface-container: #111114;
+  --color-dark-surface-container-high: #18181c;
+  --color-dark-surface-container-highest: #222228;
+  --color-dark-on-surface: #ffffff;
+  --color-dark-surface-variant: #27272a;
+  --color-dark-on-surface-variant: #ffffff;
+  --color-dark-outline: #e4e4e7;
+  --color-dark-outline-variant: #27272a;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-title: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-label: "Spline Sans Mono", ui-monospace, monospace;
+
+  --text-display-lg: 64px;
+  --text-display-lg--line-height: 70px;
+  --text-display-lg--letter-spacing: -1.5px;
+  --text-display-lg--font-weight: 600;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 600;
+
+  --text-display-md: 48px;
+  --text-display-md--line-height: 54px;
+  --text-display-md--letter-spacing: -1px;
+  --text-display-md--font-weight: 600;
+
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 34px;
+  --text-display-md-mobile--letter-spacing: -0.5px;
+  --text-display-md-mobile--font-weight: 600;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 500;
+
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 500;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 500;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--font-weight: 500;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.25px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.5px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.5px;
+  --text-label-sm--font-weight: 400;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 48px;
+
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  --animate-fade-up: fade-up 700ms var(--ease-surface-enter) both;
+  --animate-fade-in: fade-in 600ms var(--ease-surface-enter) both;
+  --animate-rise: rise 900ms var(--ease-surface-enter) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(36px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  .material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 1em;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    vertical-align: middle;
+  }
+}
